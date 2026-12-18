@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "SubNET - platforma de gestionare a DNS-urilor (PPAW)",
   "scripts": {
+    "lab3": "tsx src/console/run-lab3.ts",
     "typecheck": "tsc --noEmit -p ."
   },
   "keywords": [],
