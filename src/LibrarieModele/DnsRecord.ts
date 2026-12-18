@@ -20,7 +20,8 @@ export class DnsRecord {
   @Column({ name: 'host_name', type: 'varchar', length: 255 })
   hostName: string;
 
-  @Column({ name: 'record_value', type: 'varchar', length: 255 })
+  // Lab4 - Ex. 5: tip modificat varchar(255) -> text (valorile TXT/DKIM depasesc 255 caractere)
+  @Column({ name: 'record_value', type: 'text' })
   recordValue: string;
 
   @Column({ name: 'ttl', type: 'int', default: 3600 })

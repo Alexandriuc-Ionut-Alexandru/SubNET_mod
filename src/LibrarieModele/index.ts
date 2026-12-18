@@ -7,3 +7,4 @@ export { DnsZone } from './DnsZone';
 export { DnsRecord } from './DnsRecord';
 export { DnsAuditLog } from './DnsAuditLog';
 export { DnsHealthCheck } from './DnsHealthCheck';
+export { DnsNameserver } from './DnsNameserver';

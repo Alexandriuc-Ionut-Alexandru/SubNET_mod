@@ -1,6 +1,6 @@
 import type { DataSource, EntityManager } from 'typeorm';
 import {
-  User, Plan, Subscription, Invoice, DnsZone, DnsRecord, DnsAuditLog, DnsHealthCheck,
+  User, Plan, Subscription, Invoice, DnsZone, DnsRecord, DnsAuditLog, DnsHealthCheck, DnsNameserver,
 } from '../LibrarieModele';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -94,6 +94,23 @@ export class Configuration {
     if (!(await checks.existsBy({ zoneId: proiect.id }))) {
       await checks.insert({ zoneId: proiect.id, checkStatus: 'ok', responseMs: 18 });
     }
+
+    // Lab4 - Ex. 6: date pentru proprietatile noi si pentru modelul nou
+    await zones.update({ id: proiect.id }, { dnssecEnabled: true, defaultTtl: 1800 });
+
+    // record_value este acum TEXT: o cheie DKIM nu mai incape in varchar(255)
+    const dkimKey = 'v=DKIM1; k=rsa; p=' + 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA'.repeat(8);
+    await ensureRecord(proiect, { recordType: 'TXT', hostName: 'mail._domainkey', recordValue: dkimKey, ttl: 3600 });
+
+    const nameservers = em.getRepository(DnsNameserver);
+    const ensureNameserver = async (zone: DnsZone, data: Partial<DnsNameserver>) => {
+      if (!(await nameservers.existsBy({ zoneId: zone.id, hostName: data.hostName! }))) {
+        await nameservers.insert({ zoneId: zone.id, ...data });
+      }
+    };
+    await ensureNameserver(proiect, { hostName: 'ns1.subnet.ro', ipAddress: '192.0.2.53', isPrimary: true });
+    await ensureNameserver(proiect, { hostName: 'ns2.subnet.ro', ipAddress: '192.0.2.54', isPrimary: false });
+    await ensureNameserver(cloud, { hostName: 'ns1.subnet.ro', ipAddress: '192.0.2.53', isPrimary: true });
 
     const audit = em.getRepository(DnsAuditLog);
     if (!(await audit.existsBy({ action: 'INIT_ZONE' }))) {

@@ -2,6 +2,7 @@ import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, Pri
 import { User } from './User';
 import { DnsRecord } from './DnsRecord';
 import { DnsHealthCheck } from './DnsHealthCheck';
+import { DnsNameserver } from './DnsNameserver';
 
 @Entity({ name: 'dns_zones' })
 export class DnsZone {
@@ -25,6 +26,13 @@ export class DnsZone {
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
+  // Lab4 - Ex. 5: proprietati noi
+  @Column({ name: 'dnssec_enabled', type: 'boolean', default: false })
+  dnssecEnabled: boolean;
+
+  @Column({ name: 'default_ttl', type: 'int', default: 3600 })
+  defaultTtl: number;
+
   // Relatie LAZY (tipul Promise<> + lazy: true): inregistrarile se incarca
   // abia cand se face `await zone.records` (o interogare separata).
   // Pot fi incarcate si EAGER, per interogare, cu find({ relations: { records: true } }).
@@ -33,4 +41,7 @@ export class DnsZone {
 
   @OneToMany(() => DnsHealthCheck, (h) => h.zone)
   healthChecks: DnsHealthCheck[];
+
+  @OneToMany(() => DnsNameserver, (n) => n.zone)
+  nameservers: DnsNameserver[];
 }

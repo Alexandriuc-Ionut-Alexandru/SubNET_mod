@@ -3,7 +3,7 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import { DataSource, type DataSourceOptions } from 'typeorm';
 import {
-  User, Plan, Subscription, Invoice, DnsZone, DnsRecord, DnsAuditLog, DnsHealthCheck,
+  User, Plan, Subscription, Invoice, DnsZone, DnsRecord, DnsAuditLog, DnsHealthCheck, DnsNameserver,
 } from '../LibrarieModele';
 
 // Echivalentul sectiunii <connectionStrings> din app.config: setarile vin din .env
@@ -24,7 +24,7 @@ export function buildOptions(overrides: Partial<DataSourceOptions> = {}): DataSo
   return {
     type: 'postgres',
     ...connectionSettings,
-    entities: [User, Plan, Subscription, Invoice, DnsZone, DnsRecord, DnsAuditLog, DnsHealthCheck],
+    entities: [User, Plan, Subscription, Invoice, DnsZone, DnsRecord, DnsAuditLog, DnsHealthCheck, DnsNameserver],
     migrations: [migrationsGlob],
     migrationsTableName: '__migrations_history', // echivalent __MigrationHistory din EF
     synchronize: false, // schema se modifica DOAR prin migrari
