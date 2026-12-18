@@ -13,7 +13,8 @@
     "console": "tsx src/ConsoleApp/Program.ts",
     "loading": "tsx src/ConsoleApp/LoadingDemo.ts",
     "lab3": "tsx src/console/run-lab3.ts",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "web": "tsx src/WebApp/server.tsx"
   },
   "keywords": [],
   "author": "",
