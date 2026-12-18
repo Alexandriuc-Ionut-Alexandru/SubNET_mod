@@ -3,6 +3,8 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import { DnsCodeFirstContext, connectionSettings } from '../Repository_CodeFirst/DnsCodeFirstContext';
 import { ZonesAccessor } from '../NivelAccessDate/ZonesAccessor';
 import { ZonesController } from './controllers/ZonesController';
+import { RecordsAccessor } from '../NivelAccessDate/RecordsAccessor';
+import { RecordsController } from './controllers/RecordsController';
 import { renderView } from './views/render';
 import { NotFound } from './views/Shared/NotFound';
 import { ErrorPage } from './views/Shared/Error';
@@ -22,6 +24,7 @@ async function main(): Promise<void> {
 
   app.get('/', (_req, res) => res.redirect('/Zones'));
   app.use('/Zones', new ZonesController(new ZonesAccessor(ctx)).router);
+  app.use('/Records', new RecordsController(new RecordsAccessor(ctx)).router);   // Lab6
 
   app.use((_req, res) => renderView(res, <NotFound />, 404));
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

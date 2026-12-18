@@ -23,6 +23,7 @@ export function Layout({ title, section = 'zones', children }: LayoutProps) {
           <nav className="container nav">
             <a className="brand" href="/">SubNET</a>
             <a className={navClass(section === 'zones')} href="/Zones">Zone DNS</a>
+            <a className={navClass(section === 'records')} href="/Records">Inregistrari DNS</a>
           </nav>
         </header>
         <main className="container">{children}</main>

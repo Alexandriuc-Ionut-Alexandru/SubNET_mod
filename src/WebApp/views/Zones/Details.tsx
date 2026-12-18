@@ -48,7 +48,10 @@ export function Details({ model, message }: DetailsProps) {
         </table>
       )}
 
-      <h2>Inregistrari DNS</h2>
+      <div className="section-head">
+        <h2>Inregistrari DNS</h2>
+        <a href={`/Records/Create?zoneId=${model.id}`}>Adauga inregistrare</a>
+      </div>
       {model.records.length === 0 ? (
         <p className="muted">Zona nu are inca inregistrari.</p>
       ) : (
