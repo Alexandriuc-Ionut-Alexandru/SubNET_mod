@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "SubNET - platforma de gestionare a DNS-urilor (PPAW)",
   "scripts": {
+    "typeorm": "tsx ./node_modules/typeorm/cli.js",
     "lab3": "tsx src/console/run-lab3.ts",
     "typecheck": "tsc --noEmit -p ."
   },
@@ -12,7 +13,9 @@
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^1.1.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
