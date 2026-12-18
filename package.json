@@ -9,6 +9,7 @@
     "migration:create": "tsx ./node_modules/typeorm/cli.js migration:create",
     "migration:show": "tsx ./node_modules/typeorm/cli.js migration:show -d src/Repository_CodeFirst/DnsCodeFirstContext.ts",
     "migration:revert": "tsx ./node_modules/typeorm/cli.js migration:revert -d src/Repository_CodeFirst/DnsCodeFirstContext.ts",
+    "update-database": "tsx src/Repository_CodeFirst/update-database.ts",
     "lab3": "tsx src/console/run-lab3.ts",
     "typecheck": "tsc --noEmit -p ."
   },
