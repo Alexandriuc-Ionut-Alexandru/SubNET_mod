@@ -15,7 +15,8 @@
     "lab3": "tsx src/console/run-lab3.ts",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p frontend",
     "web": "tsx src/WebApp/server.tsx",
-    "api": "tsx src/WebApi/server.ts"
+    "api": "tsx src/WebApi/server.ts",
+    "frontend": "vite --config frontend/vite.config.mts"
   },
   "keywords": [],
   "author": "",
@@ -40,7 +41,9 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
   }
 }
