@@ -4,6 +4,11 @@
   "description": "SubNET - platforma de gestionare a DNS-urilor (PPAW)",
   "scripts": {
     "typeorm": "tsx ./node_modules/typeorm/cli.js",
+    "db:create": "tsx src/Repository_CodeFirst/create-database.ts",
+    "migration:add": "tsx ./node_modules/typeorm/cli.js migration:generate --pretty -d src/Repository_CodeFirst/DnsCodeFirstContext.ts",
+    "migration:create": "tsx ./node_modules/typeorm/cli.js migration:create",
+    "migration:show": "tsx ./node_modules/typeorm/cli.js migration:show -d src/Repository_CodeFirst/DnsCodeFirstContext.ts",
+    "migration:revert": "tsx ./node_modules/typeorm/cli.js migration:revert -d src/Repository_CodeFirst/DnsCodeFirstContext.ts",
     "lab3": "tsx src/console/run-lab3.ts",
     "typecheck": "tsc --noEmit -p ."
   },
