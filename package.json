@@ -1,0 +1,17 @@
+{
+  "name": "subnet-dns-platform",
+  "version": "1.0.0",
+  "description": "SubNET - platforma de gestionare a DNS-urilor (PPAW)",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
